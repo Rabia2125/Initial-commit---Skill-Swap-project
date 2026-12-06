@@ -1,0 +1,872 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Skills | Skill Swap</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #f5f6fc;
+            font-family: Arial, sans-serif;
+            color: #1e293b;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background: #312e81;
+            padding: 28px 18px;
+            color: white;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            padding: 0 12px;
+        }
+
+        .brand i {
+            color: #c4b5fd;
+            margin-right: 8px;
+        }
+
+        .menu-title {
+            color: #c7d2fe;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            padding: 0 12px;
+            margin-bottom: 15px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            color: #e0e7ff;
+            text-decoration: none;
+            border-radius: 10px;
+            margin-bottom: 7px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .sidebar a i { font-size: 18px; }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h3 { font-weight: bold; }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-icon {
+            width: 43px;
+            height: 43px;
+            background: #e0e7ff;
+            color: #4338ca;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 20px;
+        }
+
+        .page-heading { margin-bottom: 25px; }
+        .page-heading h2 { font-weight: bold; }
+        .page-heading p { color: #64748b; }
+
+        .search-box {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            margin-bottom: 28px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        .form-control,
+        .form-select {
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #818cf8;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .skill-card {
+            background: white;
+            border-radius: 16px;
+            padding: 23px;
+            height: 100%;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .skill-icon {
+            width: 52px;
+            height: 52px;
+            background: #ede9fe;
+            color: #6d28d9;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .skill-card h5 {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .skill-card p {
+            color: #64748b;
+            font-size: 14px;
+            min-height: 42px;
+        }
+
+        .category-tag {
+            display: inline-block;
+            background: #ede9fe;
+            color: #6d28d9;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .provider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 15px;
+            margin-top: 8px;
+        }
+
+        .provider-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #e0e7ff;
+            color: #4338ca;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .provider small { color: #64748b; }
+
+        .details-btn {
+            width: 100%;
+            margin-top: 16px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 10px;
+            font-weight: bold;
+        }
+
+        .details-btn:hover {
+            background: #3730a3;
+            color: white;
+        }
+
+        .swap-btn {
+            width: 100%;
+            margin-top: 10px;
+            background: #0f766e;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 10px;
+            font-weight: bold;
+        }
+
+        .swap-btn:hover {
+            background: #115e59;
+            color: white;
+        }
+
+        .empty-message {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 15px;
+            color: #64748b;
+        }
+
+        .modal-content {
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: #312e81;
+            color: white;
+            padding: 20px 25px;
+        }
+
+        .modal-header .btn-close { filter: invert(1); }
+
+        .modal-body { padding: 25px; }
+
+        .detail-icon {
+            width: 65px;
+            height: 65px;
+            background: #ede9fe;
+            color: #6d28d9;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .logout-link { margin-top: 30px; }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 15px;
+            }
+
+            .brand { margin-bottom: 15px; }
+
+            .sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .sidebar a {
+                padding: 9px;
+                font-size: 12px;
+            }
+
+            .menu-title { display: none; }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px 15px;
+            }
+
+            .topbar { gap: 12px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="bi bi-arrow-left-right"></i> Skill Swap
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+
+            <a href="{{ url_for('dashboard') }}">
+                <i class="bi bi-grid"></i> Dashboard
+            </a>
+
+            <a href="{{ url_for('discovery.discovery_home') }}" class="active">
+                <i class="bi bi-search"></i> Browse Skills
+            </a>
+
+            <a href="{{ url_for('discovery.add_skill') }}">
+                <i class="bi bi-plus-circle"></i> Add Skill
+            </a>
+
+            <a href="{{ url_for('discovery.my_skills') }}">
+                <i class="bi bi-lightbulb"></i> My Skills
+            </a>
+
+            <a href="{{ url_for('swap.swap_home') }}">
+                <i class="bi bi-arrow-left-right"></i> Swap Requests
+            </a>
+
+            <a href="#">
+                <i class="bi bi-chat-dots"></i> Messages
+            </a>
+
+            <a href="#">
+                <i class="bi bi-bell"></i> Notifications
+            </a>
+
+            <a href="#">
+                <i class="bi bi-gear"></i> Settings
+            </a>
+
+        </nav>
+
+        <div class="logout-link">
+            <a href="{{ url_for('auth.logout') }}">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <div>
+                <h3>Browse Skills</h3>
+                <small class="text-secondary">
+                    Discover skills and connect with people
+                </small>
+            </div>
+
+            <div class="profile">
+
+                <div class="profile-icon">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <div>
+                    <strong>{{ session.get('user_name', 'User') }}</strong>
+                    <br>
+                    <small class="text-secondary">Member</small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="page-heading">
+
+            <h2>Explore New Skills 🔍</h2>
+
+            <p>
+                Find something interesting to learn from our community.
+            </p>
+
+        </div>
+
+
+        <!-- Flash Messages -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show">
+                        {{ message }}
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+
+        <!-- Search and Filter -->
+
+        <div class="search-box">
+
+            <div class="row g-3">
+
+                <div class="col-lg-7">
+
+                    <label class="form-label">Search Skills</label>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="form-control"
+                        placeholder="Search Python, Design, Marketing..."
+                    >
+
+                </div>
+
+                <div class="col-lg-5">
+
+                    <label class="form-label">Choose Category</label>
+
+                    <select id="categoryFilter" class="form-select">
+
+                        <option value="all">All Categories</option>
+                        <option value="technology">Technology</option>
+                        <option value="design">Design</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="language">Language</option>
+                        <option value="creative">Creative</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Database Skills -->
+
+        <h5 class="fw-bold mb-4">
+            Available Skills ({{ skills|length }})
+        </h5>
+
+
+        <div class="row g-4" id="skillsContainer">
+
+            {% for skill in skills %}
+
+                {% set skill_name = skill.get('skill_name') or skill.get('name') or skill.get('title') or 'Untitled Skill' %}
+                {% set category = skill.get('category') or 'Other' %}
+                {% set description = skill.get('description') or 'No description provided.' %}
+                {% set provider = skill.get('provider_name') or skill.get('user_name') or skill.get('owner_name') or 'Skill Provider' %}
+                {% set level = skill.get('level') or skill.get('skill_level') or 'Not specified' %}
+                {% set category_key = category|lower|trim %}
+                {% set is_my_skill = skill.get('user_id') == session.get('user_id') %}
+
+                <div class="col-md-6 col-xl-4 skill-item"
+                     data-category="{{ category_key }}">
+
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+
+                            {% if category_key == 'design' %}
+                                <i class="bi bi-palette"></i>
+                            {% elif category_key == 'technology' %}
+                                <i class="bi bi-code-slash"></i>
+                            {% elif category_key == 'marketing' %}
+                                <i class="bi bi-megaphone"></i>
+                            {% elif category_key == 'language' %}
+                                <i class="bi bi-translate"></i>
+                            {% elif category_key == 'creative' %}
+                                <i class="bi bi-camera"></i>
+                            {% else %}
+                                <i class="bi bi-lightbulb"></i>
+                            {% endif %}
+
+                        </div>
+
+                        <span class="category-tag">
+                            {{ category }}
+                        </span>
+
+                        <h5>{{ skill_name }}</h5>
+
+                        <p>{{ description }}</p>
+
+                        <div class="provider">
+
+                            <div class="provider-avatar">
+                                <i class="bi bi-person"></i>
+                            </div>
+
+                            <div>
+                                <strong>{{ provider }}</strong>
+                                <br>
+                                <small>Available to teach</small>
+                            </div>
+
+                        </div>
+
+
+                        <!-- View Details Button -->
+
+                        <button
+                            class="details-btn"
+                            data-name="{{ skill_name }}"
+                            data-category="{{ category }}"
+                            data-description="{{ description }}"
+                            data-provider="{{ provider }}"
+                            data-level="{{ level }}"
+                            onclick="showDetails(this)">
+
+                            <i class="bi bi-eye"></i> View Details
+
+                        </button>
+
+
+                        <!-- Swap Request Button -->
+
+                        {% if not is_my_skill %}
+
+                            <button
+                                type="button"
+                                class="swap-btn"
+                                data-bs-toggle="modal"
+                                data-bs-target="#swapModal{{ skill._id }}">
+
+                                <i class="bi bi-arrow-left-right"></i>
+                                Send Swap Request
+
+                            </button>
+
+                        {% else %}
+
+                            <button class="btn btn-outline-secondary w-100 mt-2"
+                                    disabled>
+
+                                <i class="bi bi-person-check"></i>
+                                Your Own Skill
+
+                            </button>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- Swap Request Modal -->
+
+                {% if not is_my_skill %}
+
+                    <div class="modal fade"
+                         id="swapModal{{ skill._id }}"
+                         tabindex="-1"
+                         aria-hidden="true">
+
+                        <div class="modal-dialog modal-dialog-centered">
+
+                            <div class="modal-content">
+
+                                <div class="modal-header">
+
+                                    <h5 class="modal-title">
+                                        Send Swap Request
+                                    </h5>
+
+                                    <button type="button"
+                                            class="btn-close"
+                                            data-bs-dismiss="modal">
+                                    </button>
+
+                                </div>
+
+                                <div class="modal-body">
+
+                                    <h5 class="fw-bold">
+                                        {{ skill_name }}
+                                    </h5>
+
+                                    <p class="text-secondary">
+                                        Provider: {{ provider }}
+                                    </p>
+
+                                    <hr>
+
+                                    <form method="POST"
+                                          action="{{ url_for('swap.send_request', skill_id=skill._id|string) }}">
+
+                                        <label class="form-label fw-bold">
+                                            Select Your Skill to Offer
+                                        </label>
+
+                                        <select
+                                            name="offered_skill_id"
+                                            class="form-select"
+                                            required>
+
+                                            <option value="">
+                                                Choose your skill
+                                            </option>
+
+                                            {% for my_skill in my_skills %}
+
+                                                <option value="{{ my_skill._id }}">
+                                                    {{ my_skill.get('skill_name', 'Untitled Skill') }}
+                                                </option>
+
+                                            {% endfor %}
+
+                                        </select>
+
+                                        {% if not my_skills %}
+
+                                            <p class="text-danger small mt-2">
+                                                You have not added any skills yet.
+                                                Add a skill before sending a swap request.
+                                            </p>
+
+                                        {% endif %}
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-success w-100 mt-4"
+                                            {% if not my_skills %}disabled{% endif %}>
+
+                                            <i class="bi bi-send"></i>
+                                            Send Request
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Empty Database Message -->
+
+        <div class="empty-message mt-4"
+             id="emptyMessage"
+             {% if skills|length > 0 %}style="display:none;"{% endif %}>
+
+            <i class="bi bi-search fs-1"></i>
+
+            <h5 class="mt-3">No skills available yet</h5>
+
+            <p>
+                No one has added a skill yet.
+                Please check again later.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- Skill Details Modal -->
+
+    <div class="modal fade"
+         id="skillDetailsModal"
+         tabindex="-1"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">Skill Details</h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="detail-icon">
+                        <i class="bi bi-lightbulb"></i>
+                    </div>
+
+                    <span class="category-tag" id="detailCategory"></span>
+
+                    <h4 class="fw-bold" id="detailName"></h4>
+
+                    <p class="text-secondary mt-3"
+                       id="detailDescription"></p>
+
+                    <hr>
+
+                    <p>
+                        <i class="bi bi-person-circle text-primary me-2"></i>
+                        <strong>Skill Provider:</strong>
+                        <span id="detailProvider"></span>
+                    </p>
+
+                    <p>
+                        <i class="bi bi-bar-chart text-primary me-2"></i>
+                        <strong>Skill Level:</strong>
+                        <span id="detailLevel"></span>
+                    </p>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+
+                        Close
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Bootstrap JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- Search, Filter and Details -->
+
+    <script>
+
+        const searchInput =
+            document.getElementById("searchInput");
+
+        const categoryFilter =
+            document.getElementById("categoryFilter");
+
+        const skillItems =
+            document.querySelectorAll(".skill-item");
+
+        const emptyMessage =
+            document.getElementById("emptyMessage");
+
+
+        function filterSkills() {
+
+            const searchText =
+                searchInput.value.toLowerCase().trim();
+
+            const selectedCategory =
+                categoryFilter.value;
+
+            let visibleCount = 0;
+
+            skillItems.forEach(function(item) {
+
+                const skillName =
+                    item.innerText.toLowerCase();
+
+                const category =
+                    item.dataset.category;
+
+                const matchesSearch =
+                    skillName.includes(searchText);
+
+                const matchesCategory =
+                    selectedCategory === "all" ||
+                    category === selectedCategory;
+
+                if (matchesSearch && matchesCategory) {
+
+                    item.style.display = "";
+                    visibleCount++;
+
+                } else {
+
+                    item.style.display = "none";
+
+                }
+
+            });
+
+            emptyMessage.style.display =
+                visibleCount === 0 ? "block" : "none";
+
+        }
+
+
+        searchInput.addEventListener(
+            "input",
+            filterSkills
+        );
+
+        categoryFilter.addEventListener(
+            "change",
+            filterSkills
+        );
+
+
+        // Open Skill Details
+
+        function showDetails(button) {
+
+            document.getElementById("detailName").textContent =
+                button.dataset.name;
+
+            document.getElementById("detailCategory").textContent =
+                button.dataset.category;
+
+            document.getElementById("detailDescription").textContent =
+                button.dataset.description;
+
+            document.getElementById("detailProvider").textContent =
+                button.dataset.provider;
+
+            document.getElementById("detailLevel").textContent =
+                button.dataset.level;
+
+            const modalElement =
+                document.getElementById("skillDetailsModal");
+
+            const modal =
+                bootstrap.Modal.getOrCreateInstance(modalElement);
+
+            modal.show();
+
+        }
+
+    </script>
+
+</body>
+</html>

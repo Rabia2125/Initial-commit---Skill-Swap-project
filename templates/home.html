@@ -1,0 +1,911 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skill Swap | Learn, Share & Grow Together</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #6c4ce8;
+            --secondary: #9478f5;
+            --dark: #24213b;
+            --light: #f7f6ff;
+        }
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: var(--dark);
+            margin: 0;
+            background: white;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            background: white;
+            padding: 16px 0;
+            box-shadow: 0 3px 18px rgba(0,0,0,0.05);
+        }
+
+        .navbar-brand {
+            color: var(--primary) !important;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .nav-link {
+            color: #55516b;
+            font-weight: 600;
+            margin: 0 8px;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .btn-purple {
+            background: var(--primary);
+            color: white;
+            padding: 11px 24px;
+            border-radius: 9px;
+            font-weight: 600;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-purple:hover {
+            background: #5435ce;
+            color: white;
+        }
+
+        .btn-outline-purple {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 9px 22px;
+            border-radius: 9px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline-purple:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero */
+
+        .hero {
+            background: linear-gradient(120deg, #f5f1ff, #ffffff, #eee9ff);
+            padding: 100px 0;
+            overflow: hidden;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: #e8e1ff;
+            color: var(--primary);
+            padding: 9px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: #716d82;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 540px;
+            margin-bottom: 30px;
+        }
+
+        .hero-visual {
+            background: white;
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 20px 55px rgba(70, 48, 150, 0.12);
+            text-align: center;
+        }
+
+        .hero-main-icon {
+            width: 120px;
+            height: 120px;
+            background: #eee9ff;
+            color: var(--primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 30px;
+            font-size: 65px;
+            margin: 0 auto 22px;
+        }
+
+        .hero-visual h4 {
+            font-weight: 800;
+        }
+
+        .mini-skill {
+            display: inline-block;
+            background: #f5f2ff;
+            color: #6546dc;
+            padding: 9px 14px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* General Sections */
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-heading {
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 13px;
+        }
+
+        .section-subtitle {
+            color: #817d91;
+            max-width: 650px;
+            margin: 0 auto 45px;
+            line-height: 1.7;
+        }
+
+        /* Skills */
+
+        .skill-card {
+            background: white;
+            border: 1px solid #eeeaf8;
+            border-radius: 15px;
+            padding: 27px 18px;
+            height: 100%;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px rgba(50,30,100,0.09);
+        }
+
+        .skill-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 18px;
+            background: #f0ecff;
+            color: var(--primary);
+            font-size: 27px;
+            border-radius: 16px;
+        }
+
+        .skill-card h5 {
+            font-weight: 700;
+        }
+
+        .skill-card p {
+            color: #858196;
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        /* How it works */
+
+        .how-section {
+            background: var(--light);
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 25px 18px;
+        }
+
+        .step-number {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .step-card h5 {
+            font-weight: 700;
+        }
+
+        .step-card p {
+            color: #817d91;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Benefits */
+
+        .benefit-card {
+            padding: 22px;
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            height: 100%;
+        }
+
+        .benefit-icon {
+            min-width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eee9ff;
+            color: var(--primary);
+            border-radius: 13px;
+            font-size: 22px;
+        }
+
+        .benefit-card h5 {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .benefit-card p {
+            color: #817d91;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* CTA */
+
+        .cta-section {
+            background: linear-gradient(120deg, #6241dc, #9478f5);
+            color: white;
+            padding: 65px 25px;
+            border-radius: 22px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 35px;
+            font-weight: 800;
+        }
+
+        .btn-white {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 12px 25px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .btn-white:hover {
+            background: #f1edff;
+            color: #5435ce;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #211d36;
+            color: white;
+            padding: 55px 0 20px;
+            margin-top: 80px;
+        }
+
+        footer h4 {
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            color: #c2bdd4;
+            line-height: 1.8;
+        }
+
+        footer a {
+            display: block;
+            color: #c2bdd4;
+            text-decoration: none;
+            margin-bottom: 11px;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #48435c;
+            padding-top: 20px;
+            margin-top: 30px;
+            text-align: center;
+            color: #c2bdd4;
+            font-size: 13px;
+        }
+
+        @media(max-width: 768px) {
+            .hero {
+                padding: 65px 0;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 39px;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-visual {
+                margin-top: 40px;
+            }
+
+            .section-heading {
+                font-size: 28px;
+            }
+
+            .cta-section h2 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand" href="{{ url_for('home') }}">
+                <i class="bi bi-arrow-left-right"></i> Skill Swap
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNavbar">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Popular Skills</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">How It Works</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-outline-purple"
+                           href="{{ url_for('auth.login') }}">
+                            Login
+                        </a>
+                    </li>
+
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn-purple"
+                           href="{{ url_for('auth.signup') }}">
+                            Sign Up
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-lg-6">
+
+                    <span class="hero-label">
+                        <i class="bi bi-stars"></i>
+                        Learn Together. Grow Together.
+                    </span>
+
+                    <h1>
+                        Share Your Skills.
+                        <span>Learn Something New.</span>
+                    </h1>
+
+                    <p>
+                        Welcome to Skill Swap, a community where people
+                        exchange knowledge, teach their skills and learn
+                        from each other without traditional learning costs.
+                    </p>
+
+                    <a href="{{ url_for('auth.signup') }}"
+                       class="btn-purple me-2">
+                        Get Started
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                    <a href="#how-it-works"
+                       class="btn-outline-purple mt-2 mt-sm-0">
+                        Explore How It Works
+                    </a>
+
+                </div>
+
+
+                <div class="col-lg-6">
+
+                    <div class="hero-visual">
+
+                        <div class="hero-main-icon">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+
+                        <h4>Exchange Knowledge</h4>
+
+                        <p class="text-muted">
+                            Everyone has something valuable to teach.
+                        </p>
+
+                        <div>
+                            <span class="mini-skill">Programming</span>
+                            <span class="mini-skill">Design</span>
+                            <span class="mini-skill">Marketing</span>
+                            <span class="mini-skill">Photography</span>
+                            <span class="mini-skill">Communication</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- POPULAR SKILLS -->
+
+    <section class="section-padding" id="skills">
+
+        <div class="container">
+
+            <div class="text-center">
+
+                <h2 class="section-heading">
+                    Explore Popular Skills
+                </h2>
+
+                <p class="section-subtitle">
+                    Discover different skills, connect with talented people
+                    and find something new to learn.
+                </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            <i class="bi bi-code-slash"></i>
+                        </div>
+
+                        <h5>Programming</h5>
+
+                        <p>Learn coding and software development.</p>
+
+                    </div>
+                </div>
+
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            <i class="bi bi-palette"></i>
+                        </div>
+
+                        <h5>Graphic Design</h5>
+
+                        <p>Explore creativity and visual design.</p>
+
+                    </div>
+                </div>
+
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            <i class="bi bi-megaphone"></i>
+                        </div>
+
+                        <h5>Digital Marketing</h5>
+
+                        <p>Learn marketing and social media skills.</p>
+
+                    </div>
+                </div>
+
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            <i class="bi bi-camera"></i>
+                        </div>
+
+                        <h5>Photography</h5>
+
+                        <p>Improve your photography and editing.</p>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-5">
+
+                <a href="{{ url_for('auth.login') }}"
+                   class="btn-outline-purple">
+                    Explore Skills
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+
+    <section class="section-padding how-section" id="how-it-works">
+
+        <div class="container">
+
+            <div class="text-center">
+
+                <h2 class="section-heading">
+                    How Skill Swap Works
+                </h2>
+
+                <p class="section-subtitle">
+                    Start your learning journey in four simple steps.
+                </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+                <div class="col-md-3 col-sm-6">
+
+                    <div class="step-card">
+
+                        <div class="step-number">1</div>
+
+                        <h5>Create Your Account</h5>
+
+                        <p>
+                            Join the community and create your personal profile.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-3 col-sm-6">
+
+                    <div class="step-card">
+
+                        <div class="step-number">2</div>
+
+                        <h5>Add Your Skills</h5>
+
+                        <p>
+                            Share the skills you can teach to other members.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-3 col-sm-6">
+
+                    <div class="step-card">
+
+                        <div class="step-number">3</div>
+
+                        <h5>Find a Match</h5>
+
+                        <p>
+                            Discover people and request a skill exchange.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-3 col-sm-6">
+
+                    <div class="step-card">
+
+                        <div class="step-number">4</div>
+
+                        <h5>Learn and Grow</h5>
+
+                        <p>
+                            Connect, exchange knowledge and develop new skills.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT / BENEFITS -->
+
+    <section class="section-padding" id="about">
+
+        <div class="container">
+
+            <div class="text-center">
+
+                <h2 class="section-heading">
+                    Why Choose Skill Swap?
+                </h2>
+
+                <p class="section-subtitle">
+                    A smarter way to learn by sharing what you already know.
+                </p>
+
+            </div>
+
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <div class="benefit-card">
+
+                        <div class="benefit-icon">
+                            <i class="bi bi-wallet2"></i>
+                        </div>
+
+                        <div>
+                            <h5>Learn Without Traditional Fees</h5>
+
+                            <p>
+                                Exchange knowledge and learn from others
+                                through mutual skill sharing.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <div class="benefit-card">
+
+                        <div class="benefit-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+
+                        <div>
+                            <h5>Build Connections</h5>
+
+                            <p>
+                                Meet people with different experiences
+                                and interests.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <div class="benefit-card">
+
+                        <div class="benefit-icon">
+                            <i class="bi bi-lightbulb"></i>
+                        </div>
+
+                        <div>
+                            <h5>Discover New Skills</h5>
+
+                            <p>
+                                Explore new areas and expand your knowledge
+                                through real interactions.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <div class="benefit-card">
+
+                        <div class="benefit-icon">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+
+                        <div>
+                            <h5>Grow Together</h5>
+
+                            <p>
+                                Improve your abilities while helping
+                                others develop theirs.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="container">
+
+        <div class="cta-section">
+
+            <h2>Ready to Share What You Know?</h2>
+
+            <p class="mt-3">
+                Join Skill Swap today and turn your knowledge into
+                an opportunity to learn something new.
+            </p>
+
+            <a href="{{ url_for('auth.signup') }}" class="btn-white">
+                Join Skill Swap Today
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-md-5">
+
+                    <h4>
+                        <i class="bi bi-arrow-left-right"></i>
+                        Skill Swap
+                    </h4>
+
+                    <p>
+                        A community built on sharing knowledge,
+                        exchanging skills and growing together.
+                    </p>
+
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+
+                    <a href="#home">Home</a>
+                    <a href="#skills">Popular Skills</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#about">About Us</a>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <h5 class="fw-bold mb-3">Account</h5>
+
+                    <a href="{{ url_for('auth.login') }}">Login</a>
+                    <a href="{{ url_for('auth.signup') }}">Create Account</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                © 2026 Skill Swap. All Rights Reserved.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
