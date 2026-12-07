@@ -51,4 +51,4 @@ Vercel
 
 ## Project Status
 
-Under Development.
+developed on vercel
